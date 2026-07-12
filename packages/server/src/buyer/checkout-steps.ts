@@ -9,14 +9,14 @@ export class InsufficientStockError extends Error {
 }
 
 async function waitNav(page: Page): Promise<void> {
-  await page.waitForNavigation({ waitUntil: 'networkidle2', timeout: 30000 });
+  await page.waitForNavigation({ waitUntil: 'networkidle2', timeout: 15000 });
 }
 
 export async function performCheckout(page: Page, productId: string): Promise<void> {
   // ── Passo 1: Adicionar ao carrinho ────────────────────────────────────────
   await page.goto(
     `https://www.cssbuy.com/web/cart/addCssdeals?productId=${productId}&quantity=1`,
-    { waitUntil: 'networkidle2', timeout: 30000 }
+    { waitUntil: 'networkidle2', timeout: 15000 }
   );
 
   // Marcar checkbox do produto

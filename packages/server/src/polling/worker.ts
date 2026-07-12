@@ -20,6 +20,13 @@ export function stopPolling() {
   }
 }
 
+// Interrompe o ciclo agendado e inicia um novo imediatamente (ex: troca de modo normal/promoção)
+export async function restartPollingNow() {
+  stopPolling();
+  await runCycle();
+  scheduleNext();
+}
+
 async function getIntervalMs(): Promise<number> {
   const [s] = await db.select().from(settings).limit(1);
   if (!s) return 1800000;
