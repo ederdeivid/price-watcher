@@ -1,0 +1,7 @@
+node_modules/
+browser-profile/
+packages/server/data/app.db
+packages/server/data/app.db-wal
+packages/server/data/app.db-shm
+dist/
+.env

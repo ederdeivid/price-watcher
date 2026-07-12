@@ -1,0 +1,20 @@
+{
+  "name": "css-price-watcher",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "dev": "concurrently --names \"SERVER,WEB\" --prefix-colors \"cyan,magenta\" \"npm run dev --workspace=packages/server\" \"npm run dev --workspace=packages/web\"",
+    "build": "npm run build --workspace=packages/server && npm run build --workspace=packages/web",
+    "install:all": "PUPPETEER_SKIP_DOWNLOAD=true npm install"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
